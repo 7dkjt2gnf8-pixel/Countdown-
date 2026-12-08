@@ -1382,7 +1382,7 @@
   <footer class="app-footer">
     <span id="footerText" data-i18n="footer">Designed by Mienos</span>
     <!-- APP_VERSION: incrémenter (vX.Y -> vX.Y+1) à chaque modification du fichier -->
-    <span class="app-version">v1.77</span>
+    <span class="app-version">v1.78</span>
   </footer>
 
   <div class="confirm-backdrop" id="settingsBackdrop" style="display:none;">
@@ -3857,7 +3857,7 @@
         const repaidMonthEl = target.repaidMonthEl;
         const interestMonthEl = target.interestMonthEl;
         progressEl.style.width = (state.progress * 100) + '%';
-        progressPercentEl.textContent = (state.progress * 100).toFixed(1) + '%';
+        progressPercentEl.textContent = settings.lang === 'en' ? (state.progress * 100).toFixed(2) + '%' : (state.progress * 100).toFixed(2).replace('.', ',') + ' %';
         if(state.notStarted){
           if(!target.card.dataset.chartSel) moneyEl.textContent = formatMoney(item.amount) + ' €';
           captionEl.textContent = formatMensualite(item, state.monthly);
